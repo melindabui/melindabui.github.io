@@ -1,0 +1,108 @@
+/* BUI founder stage V2: founder-only tokens. Never load this in another client. */
+:root[data-bui-site-id="founder-portfolio"] {
+  color-scheme: light;
+  --bui-founder-bg: #fffaf3;
+  --bui-founder-surface: #ffffff;
+  --bui-founder-text: #202b36;
+  --bui-founder-muted: #425261;
+  --bui-founder-accent: #744313;
+  --bui-founder-line: #7f8b98;
+  --bui-founder-header: rgba(255,250,243,.96);
+  --bui-founder-glow: rgba(239,203,217,.58);
+  --bui-founder-button-ink: #ffffff;
+  --bg: var(--bui-founder-bg);
+  --surface: var(--bui-founder-surface);
+  --text: var(--bui-founder-text);
+  --muted: var(--bui-founder-muted);
+  --gold: var(--bui-founder-accent);
+  --line: var(--bui-founder-line);
+}
+:root[data-bui-site-id="founder-portfolio"][data-theme="dark"] {
+  color-scheme: dark;
+  --bui-founder-bg: #111820;
+  --bui-founder-surface: #1a2530;
+  --bui-founder-text: #f7f3ec;
+  --bui-founder-muted: #c3ccd5;
+  --bui-founder-accent: #f1c888;
+  --bui-founder-line: #778998;
+  --bui-founder-header: rgba(17,24,32,.96);
+  --bui-founder-glow: rgba(97,58,85,.58);
+  --bui-founder-button-ink: #111820;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-bui-site-id="founder-portfolio"]:not([data-theme]) {
+    color-scheme: dark;
+    --bui-founder-bg: #111820;
+    --bui-founder-surface: #1a2530;
+    --bui-founder-text: #f7f3ec;
+    --bui-founder-muted: #c3ccd5;
+    --bui-founder-accent: #f1c888;
+    --bui-founder-line: #778998;
+    --bui-founder-header: rgba(17,24,32,.96);
+    --bui-founder-glow: rgba(97,58,85,.58);
+    --bui-founder-button-ink: #111820;
+  }
+}
+:root[data-bui-site-id="founder-portfolio"] header {
+  background: var(--bui-founder-header);
+}
+:root[data-bui-site-id="founder-portfolio"] .hero {
+  background: radial-gradient(ellipse at 90% 15%, var(--bui-founder-glow), transparent 50%);
+}
+:root[data-bui-site-id="founder-portfolio"] .button:not(.secondary),
+:root[data-bui-site-id="founder-portfolio"] .button:not(.secondary):visited {
+  color: var(--bui-founder-button-ink);
+}
+:root[data-bui-site-id="founder-portfolio"] a:visited:not(.button) {
+  color: var(--bui-founder-accent);
+}
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle[hidden] {
+  display: none !important;
+}
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border-radius: .6rem;
+  border: 1px solid var(--bui-founder-line);
+  background: var(--bui-founder-surface);
+  color: var(--bui-founder-text);
+  padding: .55rem .8rem;
+  min-width: 44px;
+  min-height: 44px;
+  font: 700 .86rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+  cursor: pointer;
+}
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle::before {
+  content: "\263E";
+  font-size: 1.2rem;
+  line-height: 1;
+}
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--bui-founder-accent);
+}
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle:hover,
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle:active {
+  border-color: var(--bui-founder-accent);
+}
+:root[data-bui-site-id="founder-portfolio"] .theme-toggle:focus-visible {
+  outline: 3px solid var(--bui-founder-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-bui-site-id="founder-portfolio"] .theme-toggle,
+  :root[data-bui-site-id="founder-portfolio"] .button {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-bui-site-id="founder-portfolio"] .theme-toggle {
+    border-color: ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+  :root[data-bui-site-id="founder-portfolio"] .theme-toggle:focus-visible {
+    outline-color: Highlight;
+  }
+}
